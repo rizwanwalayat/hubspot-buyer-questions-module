@@ -1,0 +1,44 @@
+{# Buyer questions: visible Q&A and FAQPage JSON-LD from one source of content #}
+{% set hl = module.heading_level or "h2" %}
+{% set ql = "h3" if hl == "h2" else "h4" %}
+{% set uid = "bq-" ~ name|lower|replace(" ", "-") %}
+
+<section class="bq" aria-labelledby="{{ uid }}">
+  {% if module.heading %}
+    <{{ hl }} id="{{ uid }}" class="bq__heading">{{ module.heading }}</{{ hl }}>
+  {% endif %}
+  {% if module.intro %}
+    <p class="bq__intro">{{ module.intro }}</p>
+  {% endif %}
+
+  {% for item in module.questions %}
+    <details class="bq__item"{% if loop.first and module.open_first %} open{% endif %}>
+      <summary class="bq__summary">
+        <{{ ql }} class="bq__question">{{ item.question }}</{{ ql }}>
+        <span class="bq__icon" aria-hidden="true"></span>
+      </summary>
+      <div class="bq__answer">{{ item.answer }}</div>
+    </details>
+  {% endfor %}
+</section>
+
+{% if module.add_schema and module.questions|length > 0 %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for item in module.questions %}
+    {
+      "@type": "Question",
+      "name": {{ item.question|striptags|trim|tojson }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ item.answer|striptags|trim|tojson }}
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}

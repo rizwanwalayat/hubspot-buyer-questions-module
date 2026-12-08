@@ -1,0 +1,14 @@
+{
+  "label": "Buyer questions (FAQ with schema)",
+  "help_text": "Accessible question-and-answer block for buyer objections (pricing, privacy, security). Optionally outputs FAQPage JSON-LD built from the same content, so the markup can never drift from what's on the page.",
+  "host_template_types": ["PAGE", "BLOG_POST", "LANDING_PAGE"],
+  "categories": ["text"],
+  "content_tags": [],
+  "global": false,
+  "is_available_for_new_content": true,
+  "css_assets": [],
+  "external_js": [],
+  "js_assets": [],
+  "other_assets": [],
+  "smart_type": "NOT_SMART"
+}

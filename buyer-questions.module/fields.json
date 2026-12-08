@@ -1,0 +1,81 @@
+[
+  {
+    "name": "heading",
+    "label": "Section heading",
+    "type": "text",
+    "default": "Questions buyers ask us"
+  },
+  {
+    "name": "heading_level",
+    "label": "Heading level",
+    "help_text": "Match the page outline. Questions render one level below this.",
+    "type": "choice",
+    "display": "select",
+    "choices": [["h2", "H2"], ["h3", "H3"]],
+    "default": "h2"
+  },
+  {
+    "name": "intro",
+    "label": "Intro (optional)",
+    "type": "text",
+    "default": ""
+  },
+  {
+    "name": "questions",
+    "label": "Questions",
+    "type": "group",
+    "occurrence": {
+      "min": 1,
+      "max": 20,
+      "sorting_label_field": "questions.question",
+      "default": 3
+    },
+    "children": [
+      {
+        "name": "question",
+        "label": "Question",
+        "help_text": "Write it the way a buyer would type or ask it.",
+        "type": "text",
+        "required": true,
+        "default": "Is location data shared with anyone outside our organization?"
+      },
+      {
+        "name": "answer",
+        "label": "Answer",
+        "help_text": "Answer in the first sentence, then add detail and proof.",
+        "type": "richtext",
+        "enabled_features": ["bold", "italic", "link", "lists"],
+        "default": "<p>Answer the question directly in the first sentence, then add the supporting detail.</p>"
+      }
+    ],
+    "default": [
+      {
+        "question": "How much does lone worker monitoring cost per worker?",
+        "answer": "<p>Answer the question directly in the first sentence, then explain what changes the price.</p>"
+      },
+      {
+        "question": "Is location data shared with anyone outside our organization?",
+        "answer": "<p>Answer the question directly in the first sentence, then link to the Trust Center.</p>"
+      },
+      {
+        "question": "Can staff use their own phones?",
+        "answer": "<p>Answer the question directly in the first sentence, then cover company-issued devices and wearables.</p>"
+      }
+    ]
+  },
+  {
+    "name": "open_first",
+    "label": "Open the first question by default",
+    "type": "boolean",
+    "display": "toggle",
+    "default": true
+  },
+  {
+    "name": "add_schema",
+    "label": "Output FAQPage structured data",
+    "help_text": "Turn off if another FAQPage block on this page already outputs schema. Use one per page.",
+    "type": "boolean",
+    "display": "toggle",
+    "default": true
+  }
+]
